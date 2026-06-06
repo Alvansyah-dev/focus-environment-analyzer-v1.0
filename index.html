@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Focus Environment Analyzer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-container">
+    <header class="header">
+        <div class="logo-brand">
+    <div class="logo-icon-anim">
+        <i class="fas fa-atom"></i>
+    </div>
+    <div class="logo-text">
+        FOCUS ENVIRONMENT <span class="highlight">ANALYZER</span> <span class="version">v1.0</span>
+    </div>
+</div>
+        <div class="header-status">
+            <div class="status-pill">
+                <span class="dot" id="status-dot"></span> <span id="status-text">STATUS: Menunggu Data...</span>
+            </div>
+            <div class="time-pill" id="clock">
+                BOJONEGORO: 00:00 WIB
+            </div>
+        </div>
+    </header>
+
+    <div class="row-top">
+        <div class="card">
+            <div class="card-title">SKOR FOKUS ANDA</div>
+            <div class="gauge-container">
+                <canvas id="gaugeChart"></canvas>
+                <div class="gauge-text">
+                    <div class="gauge-number" id="skor-value">--</div>
+                </div>
+            </div>
+            <div class="gauge-label"><strong id="skor-kategori">KONDISI:</strong> <span id="skor-pesan">Menunggu sinkronisasi...</span></div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">ANALISIS GEMINI 3.1 FLASH LITE</div>
+            <div class="ai-box" id="ai-text">
+                Menunggu data dari Firebase untuk dianalisis oleh AI Gemini...
+            </div>
+            <div class="ai-status">
+            <span class="dot-small"></span>
+            <span id="oled-status">Status: Menunggu Data.</span>
+        </div>
+
+            <div style="margin-top:8px;font-size:13px;color:#888;">
+            <span id="ai-last-update">
+                Analisis terakhir: -
+            </span>
+        </div>
+        </div>
+    </div>
+
+    <div style="background-color: #2c3e50; color: #00ff88; padding: 10px 20px; border-radius: 8px; text-align: center; font-weight: bold; margin-bottom: 20px; border: 1px solid #00ff88;">
+    <span id="waktu-update">Menunggu koneksi dari ESP32...</span>
+    </div>
+
+    <div class="row-sensors">
+        <div class="card sensor-card">
+            <div class="sensor-header">
+                <div class="sensor-icon"><i class="fas fa-thermometer-half"></i></div>
+                <div class="sensor-info">
+                    <div class="sensor-name">Suhu (Temp)</div>
+                    <div class="sensor-value" id="val-suhu">--°C</div>
+                </div>
+            </div>
+            <div class="sparkline-container"><canvas id="sparkSuhu"></canvas></div>
+        </div>
+        
+        <div class="card sensor-card">
+            <div class="sensor-header">
+                <div class="sensor-icon"><i class="fas fa-lightbulb"></i></div>
+                <div class="sensor-info">
+                    <div class="sensor-name">Cahaya (Light)</div>
+                    <div class="sensor-value" id="val-cahaya">-- Lux</div>
+                </div>
+            </div>
+            <div class="sparkline-container"><canvas id="sparkCahaya"></canvas></div>
+        </div>
+
+        <div class="card sensor-card">
+            <div class="sensor-header">
+                <div class="sensor-icon"><i class="fas fa-microphone"></i></div>
+                <div class="sensor-info">
+                    <div class="sensor-name">Suara (Sound)</div>
+                    <div class="sensor-value" id="val-suara">-- dB</div>
+                </div>
+            </div>
+            <div class="sparkline-container"><canvas id="sparkSuara"></canvas></div>
+        </div>
+
+        <div class="card sensor-card">
+            <div class="sensor-header">
+                <div class="sensor-icon"><i class="fas fa-tint"></i></div>
+                <div class="sensor-info">
+                    <div class="sensor-name">Kelembapan (Humid)</div>
+                    <div class="sensor-value" id="val-lembap">--%</div>
+                </div>
+            </div>
+            <div class="sparkline-container"><canvas id="sparkLembap"></canvas></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="chart-title">GRAFIK TREN SENSOR REAL-TIME</div>
+        <div class="main-chart-container">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <div class="footer">
+        Developed by Van_Alvan | Powered by ESP32, Firebase, & Gemini AI
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script src="script.js"></script>
+</body>
+</html>
